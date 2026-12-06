@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'screens/requests_screen.dart';
+import 'screens/session_feedback_screen.dart';
 import 'screens/skills_screen.dart';
 import 'state/app_state.dart';
 
@@ -41,8 +43,8 @@ class _MainNavShellState extends State<MainNavShell> {
 
   final List<Widget> _screens = const [
     SkillsScreen(),
-    PlaceholderRequestsScreen(),
-    PlaceholderSessionsScreen(),
+    RequestsScreen(),
+    SessionFeedbackScreen(),
   ];
 
   @override
@@ -75,46 +77,6 @@ class _MainNavShellState extends State<MainNavShell> {
             label: 'Sessions',
           ),
         ],
-      ),
-    );
-  }
-}
-
-class PlaceholderRequestsScreen extends StatelessWidget {
-  const PlaceholderRequestsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Learning Requests')),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(20),
-          child: Text(
-            'Laptop 2 module: RequestsScreen goes here\n(Send, view, accept/reject requests).',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class PlaceholderSessionsScreen extends StatelessWidget {
-  const PlaceholderSessionsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Sessions & Feedback')),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(20),
-          child: Text(
-            'Laptop 2 module: SessionFeedbackScreen goes here\n(Schedule online/face-to-face sessions & ratings).',
-            textAlign: TextAlign.center,
-          ),
-        ),
       ),
     );
   }
